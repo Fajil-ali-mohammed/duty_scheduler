@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nurses Connect | Login</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="header">Nurses Connect</div>
+<div class="subheader">Smart Duty Scheduling & Shift Management</div>
+
+<div class="container">
+    <img src="{{ url_for('static', filename='images/nurse_icon.png') }}" class="nurse-icon">
+
+    <h2>Nurse Login</h2>
+
+    <form method="post">
+        <label>Username</label>
+        <input type="text" name="name" required>
+
+        <label>Password</label>
+        <input type="password" name="password" required>
+
+        <button type="submit">Login</button>
+    </form>
+</div>
+
+<div class="footer">
+    © 2026 Nurses Connect | Caring Beyond Shifts
+</div>
+
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nurses Connect | Swap Requests</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="header">Nurses Connect</div>
+
+<div class="container">
+    <h2>Duty Swap Requests</h2>
+
+    <table>
+        <tr>
+            <th>Date</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        {% for r in requests %}
+        <tr>
+            <td>{{ r[1] }}</td>
+            <td>{{ r[2] }}</td>
+            <td>
+                <a href="/approve/{{ r[0] }}">Approve</a> |
+                <a href="/reject/{{ r[0] }}">Reject</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <a href="/dashboard">Back to Dashboard</a>
+</div>
+
+</body>
+</html>

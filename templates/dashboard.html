@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Nurses Connect | Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="header">Nurses Connect Dashboard</div>
+
+<div class="container">
+    <h2>Your Assigned Duties</h2>
+
+    <table>
+        <tr>
+            <th>Date</th>
+            <th>Shift</th>
+        </tr>
+        {% for d in duties %}
+        <tr>
+            <td>{{ d[0] }}</td>
+            <td>{{ d[1] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <h3>Add New Duty</h3>
+    <form action="/add_duty" method="post">
+        <label>Duty Date</label>
+        <input type="date" name="date" required>
+
+        <label>Shift</label>
+        <select name="shift">
+            <option>Morning</option>
+            <option>Evening</option>
+            <option>Night</option>
+        </select>
+
+        <button>Add Duty</button>
+    </form>
+
+    <h3>Request Duty Swap</h3>
+    <form action="/swap" method="post">
+        <label>Target Nurse ID</label>
+        <input type="number" name="to_user" required>
+
+        <label>Duty Date</label>
+        <input type="date" name="date" required>
+
+        <button>Request Swap</button>
+    </form>
+
+    <a href="/swap_requests">View Swap Requests</a>
+
+    {% if session.username == 'admin' %}
+    <a href="/admin">Admin Panel</a>
+    {% endif %}
+
+    <a href="/logout">Logout</a>
+</div>
+
+<div class="footer">
+    Caring Together. Scheduling Smarter.
+</div>
+
+</body>
+</html>
